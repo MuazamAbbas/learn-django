@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{% static 'course/css/style.css' %}">
+  <title>Learn Django</title>
+</head>
+<body>
+
+    {% comment %} <h1>Variables</h1>
+    <p><strong>Course:</strong> <span>{{ na }}</span></p>
+    <p><strong>Duration:</strong> <span>{{ du }}</span></p>
+    <p><strong>Available Seats:</strong> <span>{{ st }}</span></p> {% endcomment %}
+
+    {% comment %} <h1>Filters</h1>
+    <p><strong>Name:</strong> <span>{{ name |upper}}</span></p>
+    <p><strong>Description:</strong> <span>{{ desc |truncatewords:3}}</span></p>
+    <p><strong>Description:</strong> <span>{{ desc |upper|truncatewords:3}}</span></p>
+    
+    <p><strong>Name:</strong> <span>{{ name |lower}}</span></p>
+    <p><strong>Name:</strong> <span>{{ name |capfirst}}</span></p>
+    <p><strong>Name:</strong> <span>{{ name |default:"nothing"}}</span></p>
+    <p><strong>Name:</strong> <span>{{ name |length}}</span></p>
+    <p><strong>Name:</strong> <span>{{ name |slice:"2"}}</span></p>
+    <p><strong>Name:</strong> <span>{{ name |truncatechars:3}}</span></p> {% endcomment %}
+
+    {% comment %} <h1>Date & Time</h1>
+    <p><strong>Date:</strong> <span>{{ dt }}</span></p>
+    <p><strong>Date:</strong> <span>{{ dt |date }}</span></p>
+    <p><strong>Date:</strong> <span>{{ dt |date:'D d M Y' }}</span></p>
+    <p><strong>Date:</strong> <span>{{ dt |time }}</span></p>
+    <p><strong>Date:</strong> <span>{{ dt |time:'H:i' }}</span></p>
+    <p><strong>Date:</strong> <span>{{ dt |date:'SHORT_DATE_FORMAT' }}</span></p>
+    <p><strong>Date:</strong> <span>{{ dt |time:'TIME_FORMAT' }}</span></p> {% endcomment %}
+
+    {% comment %} <h1>Float Format</h1>
+    <p><strong>Float:</strong> <span>{{ p1 }}</span></p>
+    <p><strong>Float:</strong> <span>{{ p2 }}</span></p>
+    <p><strong>Float:</strong> <span>{{ p3 }}</span></p>
+    
+    <p><strong>Float Format:</strong> <span>{{ p1|floatformat }}</span></p>
+    <p><strong>Float Format:</strong> <span>{{ p2|floatformat }}</span></p>
+    <p><strong>Float Format:</strong> <span>{{ p3|floatformat }}</span></p>
+
+    <p><strong>Float Format:</strong> <span>{{ p1|floatformat:3 }}</span></p>
+    <p><strong>Float Format:</strong> <span>{{ p2|floatformat:3 }}</span></p>
+    <p><strong>Float Format:</strong> <span>{{ p3|floatformat:3 }}</span></p>
+
+    <p><strong>Float Format:</strong> <span>{{ p1|floatformat:0 }}</span></p>
+    <p><strong>Float Format:</strong> <span>{{ p2|floatformat:0 }}</span></p>
+    <p><strong>Float Format:</strong> <span>{{ p3|floatformat:0 }}</span></p>
+    
+    <p><strong>Float Format:</strong> <span>{{ p1|floatformat:-3 }}</span></p>
+    <p><strong>Float Format:</strong> <span>{{ p2|floatformat:-3 }}</span></p>
+    <p><strong>Float Format:</strong> <span>{{ p3|floatformat:-3 }}</span></p> {% endcomment %}
+
+    {% comment %} <h1>If Tag</h1> {% endcomment %}
+    {% comment %} {% if nm %}
+    <h2>Hello from Tag inside<h2>
+    {% endif %} {% endcomment %}
+
+    {% comment %} {% if nm %}
+    <h2>Hello from {{nm}} inside<h2>
+    {% endif %} {% endcomment %}
+
+    {% comment %} {% if nm and st %}
+    <h2>Name: {{nm}} - Seats: {{st}}<h2>
+    {% endif %} {% endcomment %}
+
+
+    {% comment %} {% if nm or st %}
+    <h2>Name: {{nm}} - Seats: {{st}}<h2>
+    {% endif %} {% endcomment %}
+
+    {% comment %} {% if not nm %}
+    <h2>Name: {{nm}}<h2>
+    {% endif %} {% endcomment %}
+
+    {% comment %} {% if nm == 'Amina' %}
+    <h2>Name: {{nm}}<h2>
+    {% endif %} {% endcomment %}
+
+    {% comment %} {% if nm == 'Amina' and st == 10 %}
+    <h2>Name: {{nm}}<h2>
+    {% endif %} {% endcomment %}
+
+    {% comment %} {% if nm == 'Amina' or st == 9 %}
+    <h2>Name: {{nm}}<h2>
+    {% endif %} {% endcomment %}
+
+    {% comment %} {% if nm|length >= 4 %}
+    <h2>Name: {{nm}}<h2>
+    {% endif %} {% endcomment %}
+
+    {% comment %} {% if nm|length <= 4 %}
+    <h2>Name: {{nm}}<h2>
+    {% endif %} {% endcomment %}
+
+    {% comment %} <h1>If Esle Tag<h1> {% endcomment %}
+      {% comment %} {% if nm == 'Amina' %}
+    <h2>Name: {{nm}}<h2>
+      {% else %}
+      <h2> Chal Nikal Yahan Se<h2>
+    {% endif %} {% endcomment %}
+
+    {% comment %} {% if nm %}
+    <h2>Name: {{nm}}<h2>
+      {% elif st %}
+      <h2>Seats: {{st}}<h2>
+        {% else %}
+    <h2> Chal Nikal Yahan Se<h2>
+    {% endif %} {% endcomment %}
+
+    {% comment %} {% if nm == 'Amina' %}
+    <h2>Name: {{nm}}<h2>
+      {% elif st == 10 %}
+      <h2>Seats: {{st}}<h2>
+        {% else %}
+    <h2> Chal Nikal Yahan Se<h2>
+    {% endif %} {% endcomment %}
+
+    {% comment %} {% if nm == 'Amina' %}
+    <h2>Name: {{nm}}<h2>
+      {% elif st == 10 %}
+      <h2>Seats: {{st}}<h2>
+        {% else %}
+    <h2> Chal Nikal Yahan Se<h2>
+    {% endif %} {% endcomment %}
+
+    {% comment %} <h1>For Loop Tag</h1> {% endcomment %}
+
+    {% comment %} {% for name in names  %}
+    <ul>
+      <li>Name: {{name}}</li>
+    </ul>
+    {% endfor %} {% endcomment %}
+
+    {% comment %} {% for name in names reversed  %}
+    <ul>
+      <li>Name: {{name}}</li>
+    </ul>
+    {% endfor %} {% endcomment %}
+
+    {% comment %} {% for name in names  %}
+      <li>Name: {{name}}</li>
+      {% empty %}
+      <h2>Yah Kuch Nahi Hai</h2>
+    {% endfor %} {% endcomment %}
+
+    {% comment %} {% for name in names  %}
+      {{forloop.counter}} {{name}}<br>
+    {% endfor %} {% endcomment %}
+
+    {% comment %} <h1>Complex Data</h1>
+    <h3>{{student}}</h3>
+    <h3>{{student.stu1}}</h3>
+    <h3>{{student.stu2}}</h3>
+    <h3>{{student.stu3}}</h3>
+    
+    <h3>{{student.stu1.name}}</h3>
+    <h3>{{student.stu2.name}}</h3>
+    <h3>{{student.stu2.roll}}</h3> {% endcomment %}
+
+    {% comment %} {% for key, value in student.items  %}
+      {{key}} - {{value}} <br/>
+    {% endfor %} {% endcomment %}
+
+    {% comment %} {% for key, value in student.items  %}
+      {{key}} - {{value}}<br/>
+
+      {% for k, v in student.items  %}
+        {{k}} - {{v}} <br/>
+      {% endfor %}
+
+    {% endfor %} {% endcomment %}
+
+    
+    {% comment %} {% for key, value in student.items  %}
+      {% for k, v in student.items  %}
+        {{forloop.parentloop.counter}} {{k}} = {{v}} <br>
+      {% endfor %}
+    {% endfor %} {% endcomment %}
+
+
+    <h1>{{nm}} with Static Files</h1>
+
+    {% comment %} <img src="{% static 'course/images/d9.jpg' %}" alt="" srcset=""  width="400px"> {% endcomment %}
+    <img src="{% get_static_prefix %}course/images/d9.jpg" alt="" srcset=""  width="400px">
+
+    <form action="">
+      <input type="button" value="Click Me" onclick="display()">
+    </form>
+    
+    <script src="{% static 'course/js/script.js' %}"></script>
+</body>
+</html>

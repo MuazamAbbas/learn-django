@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+
+{% block title %} Python {% endblock title %}
+
+{% block content %} 
+<h1>Python Page - {{name}}</h1> 
+{% include "Course/components/topcourse.html" %}
+<hr>
+{% include "Course/components/topcourse.html" with name="Rust"  %}
+<hr>
+{% include "Course/components/topcourse.html" with lang="GO"  %}
+<hr>
+{% include "Course/components/topcourse.html" with lang="GO" only  %}
+{% endblock content %}
+
