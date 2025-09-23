@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+        .warning {
+            color: orange;
+        }
+        .info {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <h1>Home Page</h1>
+    {% if messages %}
+        {% for message in messages %}
+        <span class="{{message.tags}}">{{ message }}</span>
+        {% comment %} <span class="alert-{{message.tags}}">{{ message }}</span> {% endcomment %}
+        {% comment %} <span class="{{message.tags}}">{{ message }}</span> {% endcomment %}
+    {% endfor %}
+    {% endif %}
+</body>
+</html>
